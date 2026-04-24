@@ -100,8 +100,22 @@ const generateCoverLetter = async (req, res) => {
   }
 };
 
+const parseResume = async (req, res) => {
+  try {
+    const { text, suggestions } = req.body;
+    if (!text) return res.status(400).json({ error: 'Resume text is required' });
+
+    const aiResponse = await axios.post('http://localhost:5001/api/parse-resume', { text, suggestions: suggestions || [] });
+    res.json(aiResponse.data);
+  } catch (error) {
+    console.error('Parse resume error:', error.message);
+    res.status(500).json({ error: error.response?.data?.error || 'Failed to parse resume' });
+  }
+};
+
 module.exports = {
   analyzeResume,
   getHistory,
-  generateCoverLetter
+  generateCoverLetter,
+  parseResume
 };

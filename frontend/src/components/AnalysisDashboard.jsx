@@ -65,9 +65,9 @@ const AnalysisDashboard = ({ result }) => {
               <span className="text-slate-400 text-sm">/ 100</span>
             </div>
           </div>
-          <div className="bg-teal-100 text-teal-800 text-xs font-bold px-4 py-2 rounded-full flex items-center gap-1">
+          <div className={`text-xs font-bold px-4 py-2 rounded-full flex items-center gap-1 ${score >= 75 ? 'bg-teal-100 text-teal-800' : score >= 55 ? 'bg-yellow-100 text-yellow-800' : 'bg-orange-100 text-orange-800'}`}>
             <span className="material-symbols-outlined text-sm">trending_up</span>
-            TOP 15% IN YOUR FIELD
+            {score >= 85 ? 'TOP 10% IN YOUR FIELD' : score >= 75 ? 'TOP 20% IN YOUR FIELD' : score >= 60 ? 'TOP 40% IN YOUR FIELD' : score >= 45 ? 'DEVELOPING PROFILE' : 'NEEDS IMPROVEMENT'}
           </div>
         </div>
 

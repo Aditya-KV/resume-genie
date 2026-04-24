@@ -28,6 +28,10 @@ const Sidebar = ({ onUploadNew }) => {
           <span className="material-symbols-outlined" data-icon="compare_arrows">compare_arrows</span>
           <span className="font-data-mono text-data-mono font-medium">Job Match</span>
         </NavLink>
+        <NavLink to="/resume-builder" className={({ isActive }) => `flex items-center gap-3 px-4 py-3 transition-all duration-300 rounded-lg ${isActive ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-r-4 border-secondary' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}>
+          <span className="material-symbols-outlined">edit_document</span>
+          <span className="font-data-mono text-data-mono font-medium">Resume Builder</span>
+        </NavLink>
         <NavLink to="/settings" className={({ isActive }) => `flex items-center gap-3 px-4 py-3 transition-all duration-300 rounded-lg ${isActive ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-r-4 border-secondary' : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}>
           <span className="material-symbols-outlined" data-icon="settings">settings</span>
           <span className="font-data-mono text-data-mono font-medium">Settings</span>

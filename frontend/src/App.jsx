@@ -8,6 +8,7 @@ import AnalysisFeedback from './components/AnalysisFeedback';
 import Sidebar from './components/Sidebar';
 import Login from './components/Login';
 import Register from './components/Register';
+import ResumeBuilder from './components/ResumeBuilder';
 
 // Add JWT to all axios requests
 axios.interceptors.request.use(
@@ -32,7 +33,17 @@ const Layout = ({ children, onUploadNew }) => {
 
 const AppContent = () => {
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState(null);
+  const [result, setResult] = useState(() => {
+    try {
+      const cached = JSON.parse(localStorage.getItem('lastResult'));
+      // Discard stale cache from before originalText was added
+      if (cached && !cached.originalText) {
+        localStorage.removeItem('lastResult');
+        return null;
+      }
+      return cached || null;
+    } catch { return null; }
+  });
   const [error, setError] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isAuthLoading, setIsAuthLoading] = useState(true);
@@ -71,7 +82,9 @@ const AppContent = () => {
         }
       });
 
-      setResult(response.data.data);
+      const data = response.data.data;
+      setResult(data);
+      localStorage.setItem('lastResult', JSON.stringify(data));
       navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.error || 'An error occurred during analysis.');
@@ -82,6 +95,7 @@ const AppContent = () => {
 
   const resetAnalysis = () => {
     setResult(null);
+    localStorage.removeItem('lastResult');
     setError(null);
     navigate('/');
   };
@@ -98,27 +112,35 @@ const AppContent = () => {
       <Route path="/" element={isAuthenticated ? <Landing onFileSelected={handleFileUpload} loading={loading} error={error} /> : <Navigate to="/login" />} />
       
       <Route path="/dashboard" element={
-        isAuthenticated && result ? (
+        isAuthenticated ? (
           <Layout onUploadNew={resetAnalysis}>
             <AnalysisDashboard result={result} />
           </Layout>
-        ) : <Navigate to="/" />
+        ) : <Navigate to="/login" />
       } />
 
       <Route path="/analysis" element={
-        isAuthenticated && result ? (
+        isAuthenticated ? (
           <Layout onUploadNew={resetAnalysis}>
             <AnalysisFeedback result={result} />
           </Layout>
-        ) : <Navigate to="/" />
+        ) : <Navigate to="/login" />
       } />
 
       <Route path="/job-match" element={
-        isAuthenticated && result ? (
+        isAuthenticated ? (
           <Layout onUploadNew={resetAnalysis}>
             <Dashboard result={result} onUploadNew={resetAnalysis} />
           </Layout>
-        ) : <Navigate to="/" />
+        ) : <Navigate to="/login" />
+      } />
+
+      <Route path="/resume-builder" element={
+        isAuthenticated ? (
+          <Layout onUploadNew={resetAnalysis}>
+            <ResumeBuilder result={result} />
+          </Layout>
+        ) : <Navigate to="/login" />
       } />
 
       <Route path="/settings" element={
